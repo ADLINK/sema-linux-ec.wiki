@@ -66,7 +66,7 @@ Go to the cloned source code directory.
 $ cd sema-linux
 ```
 
-Execute the command to compile and install the SEMA EC. You could see some warning messages during the compilation, so omit them.
+Execute the command to compile and install the SEMA BMC. You could see some warning messages during the compilation, so omit them.
 
 ```sh
 $ sudo make
