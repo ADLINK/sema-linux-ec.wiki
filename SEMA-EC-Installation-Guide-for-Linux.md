@@ -9,6 +9,7 @@ $ sudo apt-get update && sudo apt upgrade
 <p align="center">
 <img src="SEMA EC Installation Guide for Linux.assets/picture1.png"
 </p>
+
 ```sh
 $ sudo apt-get install build-essential git hexer i2c-tools
 ```
