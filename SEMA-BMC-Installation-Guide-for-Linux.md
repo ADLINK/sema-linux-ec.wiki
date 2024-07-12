@@ -31,12 +31,39 @@ $ sudo apt-get install gcc-12
 
 
 
-## 2. Load the i2c driver
+## 2. Load the i2c_i801 driver
 
-Extract the downloaded zip file i2c_i801_54.zip. Navigate to the file directory and execute the following commands.
+To access SEMA in BMC boards, ADLINK’s i2c_i801 driver must be installed before installing SEMA driver modules.
 
+Unload the i2c_i801 driver, which was loaded during boot.
 
+```sh
+$ sudo rmmod i2c_i801
+```
 
+Enter the path of the ‘i2c-smbus-drivers’ directory. This i2c-smbus-drivers directory contains i2c_i801 drivers supported for specific kernels.
+
+```sh
+$ cd i2c-smbus-drivers 
+```
+
+Go to the i2c-smbus-X.XX file corresponding to the Linux kernel version used. In this case, navigate to i2c-smbus-5.4 if your Linux kernel is version 5.4
+
+```sh
+$ cd i2c-smbus-5.4
+```
+
+Execute the make command to compile the driver.
+
+```sh
+$ sudo make
+```
+
+Load the i2c-i801 driver now.
+
+```sh
+$ sudo insmod i2c-i801.ko
+```
 
 ## 3. Cloning and compiling the SEMA BMC
 
