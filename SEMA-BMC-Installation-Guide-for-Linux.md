@@ -2,7 +2,7 @@
 
 Install build-essential packages and download and compile SEMA-BMC source code by executing the following commands in the terminal.
 
-```sh
+```bash
 $ sudo apt-get update && sudo apt upgrade
 ```
 
@@ -10,7 +10,7 @@ $ sudo apt-get update && sudo apt upgrade
 <img src="SEMA BMC Installation Guide for Linux.assets/Picture1.png"
 </p>
 
-```sh
+```bash
 $ sudo apt-get install build-essential git hexer i2c-tools
 ```
 
@@ -21,7 +21,7 @@ $ sudo apt-get install build-essential git hexer i2c-tools
 
 > **Note:** For Ubuntu kernel versions greater than 6.5.0-18-generic (like Ubuntu 22.04.04), gcc-12 needs to be manually installed. To install gcc-12, execute the following command.
 
-```sh
+```bash
 $ sudo apt-get install gcc-12
 ```
 
@@ -34,7 +34,7 @@ $ sudo apt-get install gcc-12
 
 Clone the SEMA source code from the ADLINK GitHub.
 
-```sh
+```bash
 $ git clone https://github.com/ADLINK/sema-linux.git -b sema-bmc
 ```
 
@@ -45,7 +45,7 @@ $ git clone https://github.com/ADLINK/sema-linux.git -b sema-bmc
 
 Go to the cloned source code directory.
 
-```sh
+```bash
 $ cd sema-linux
 ```
 
@@ -55,31 +55,31 @@ To access SEMA in BMC boards, ADLINK’s i2c_i801 driver must be installed befor
 
 Unload the i2c_i801 driver, which was loaded during boot.
 
-```sh
+```bash
 $ sudo rmmod i2c_i801
 ```
 
 Enter the path of the ‘i2c-smbus-drivers’ directory. This i2c-smbus-drivers directory contains i2c_i801 drivers supported for specific kernels.
 
-```sh
+```bash
 $ cd i2c-smbus-drivers 
 ```
 
 Go to the i2c-smbus-X.XX file corresponding to the Linux kernel version used. In this case, navigate to i2c-smbus-5.4 if your Linux kernel is version 5.4
 
-```sh
+```bash
 $ cd i2c-smbus-5.4
 ```
 
 Execute the make command to compile the driver.
 
-```sh
+```bash
 $ sudo make
 ```
 
 Load the i2c-i801 driver now.
 
-```sh
+```bash
 $ sudo insmod i2c-i801.ko
 ```
 
@@ -87,13 +87,13 @@ $ sudo insmod i2c-i801.ko
 
 Leave the i2c_smbus_drivers directory. Navigate to the sema-linux directory
 
-```sh
+```bash
 $ cd ../..
 ```
 
 Run the command to compile and install the SEMA BMC. There may be some warning messages during compilation, so ignore them.
 
-```sh
+```bash
 $ sudo make
 ```
 
@@ -104,7 +104,7 @@ $ sudo make
 
 Stay in the same directory, and you can install the SEMA BMC.
 
-```sh
+```bash
 $ sudo make install
 ```
 
@@ -119,7 +119,7 @@ $ sudo make install
 
 After installing the SEMA, you need to probe the required kernel modules.
 
-```sh
+```bash
 $ sudo modprobe -a adl-bmc adl-bmc-boardinfo adl-bmc-vm adl-bmc-wdt adl-bmc-hwmon adl-bmc-nvmem adl-bmc-bklight adl-bmc-i2c
 ```
 
