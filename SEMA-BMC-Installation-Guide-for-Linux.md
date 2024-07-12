@@ -19,15 +19,6 @@ $ sudo apt-get install build-essential git hexer i2c-tools
 </p>
 
 
-```sh
-$ sudo apt-get install uuid-dev
-```
-
-<p align="center">
-<img src="SEMA BMC Installation Guide for Linux.assets/Picture3.png"
-</p>
-
-
 > **Note:** For Ubuntu kernel versions greater than 6.5.0-18-generic (like Ubuntu 22.04.04), gcc-12 needs to be manually installed. To install gcc-12, execute the following command.
 
 ```sh
