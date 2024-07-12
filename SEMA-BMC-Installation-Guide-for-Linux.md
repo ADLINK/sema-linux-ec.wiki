@@ -30,8 +30,26 @@ $ sudo apt-get install gcc-12
 </p>
 
 
+## 2. Cloning and compiling the SEMA BMC
 
-## 2. Load the i2c_i801 driver
+Clone the SEMA source code from the ADLINK GitHub.
+
+```sh
+$ git clone https://github.com/ADLINK/sema-linux.git -b sema-bmc
+```
+
+<p align="center">
+<img src="SEMA BMC Installation Guide for Linux.assets/Picture5.png"
+</p>
+
+
+Go to the cloned source code directory.
+
+```sh
+$ cd sema-linux
+```
+
+## 3. Load the i2c_i801 driver
 
 To access SEMA in BMC boards, ADLINK’s i2c_i801 driver must be installed before installing SEMA driver modules.
 
@@ -65,26 +83,15 @@ Load the i2c-i801 driver now.
 $ sudo insmod i2c-i801.ko
 ```
 
-## 3. Cloning and compiling the SEMA BMC
+## 4. Compiling SEMA BMC
 
-Clone the SEMA source code from the ADLINK GitHub.
-
-```sh
-$ git clone https://github.com/ADLINK/sema-linux.git -b sema-bmc
-```
-
-<p align="center">
-<img src="SEMA BMC Installation Guide for Linux.assets/Picture5.png"
-</p>
-
-
-Go to the cloned source code directory.
+Leave the i2c_smbus_drivers directory. Navigate to the sema-linux directory
 
 ```sh
-$ cd sema-linux
+$ cd ../..
 ```
 
-Execute the command to compile and install the SEMA BMC. You could see some warning messages during the compilation, so omit them.
+Run the command to compile and install the SEMA BMC. There may be some warning messages during compilation, so ignore them.
 
 ```sh
 $ sudo make
@@ -108,7 +115,7 @@ $ sudo make install
 
 
 
-## 4. Probing the kernel modules
+## 5. Probing the kernel modules
 
 After installing the SEMA, you need to probe the required kernel modules.
 
