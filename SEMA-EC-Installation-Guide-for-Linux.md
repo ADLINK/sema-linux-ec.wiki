@@ -11,7 +11,7 @@ $ sudo apt-get update && sudo apt upgrade
 </p>
 
 ```sh
-$ sudo apt-get install build-essential git hexer i2c-tools
+$ sudo apt-get install build-essential git hexer i2c-tools uuid-dev
 ```
 
 <p align="center">
